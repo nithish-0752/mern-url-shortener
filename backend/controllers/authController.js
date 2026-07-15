@@ -50,12 +50,17 @@ const register = async (req, res, next) => {
       verificationTokenExpires,
     });
 
-    try {
-      await sendVerificationEmail(user, rawToken);
-    } catch (emailErr) {
-      console.error('Failed to send verification email:', emailErr.message);
-    }
+   try {
+  console.log("Sending verification email to:", user.email);
 
+  await sendVerificationEmail(user, rawToken);
+
+  console.log("Verification email sent successfully.");
+} catch (emailErr) {
+  console.error("========== EMAIL ERROR ==========");
+  console.error(emailErr);
+  console.error("================================");
+}
     res.status(201).json({
       message: 'Registration successful. Please check your email to verify your account.',
       userId: user._id,
